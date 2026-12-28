@@ -1,0 +1,5 @@
+[
+  {"capability":"pages (home, projects, internships, certifications)","source":"https://analyst-engineer-profile.lovable.app","outcome":"migrate","status":"done","next_action":"none"},
+  {"capability":"portrait photo and resume download","source":"published site assets","outcome":"migrate","status":"done","next_action":"none"},
+  {"capability":"database, sign-in, forms, payments","source":"none detected (static site)","outcome":"not applicable","status":"done","next_action":"none"}
+]
