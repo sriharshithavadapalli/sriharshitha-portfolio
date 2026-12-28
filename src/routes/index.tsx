@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
 import { ArrowUpRight, Brain, Clapperboard, Download, MessagesSquare, Music, Zap } from "lucide-react";
 
 import portrait from "@/assets/sri-harshitha-portrait.jpg.asset.json";
@@ -61,6 +62,16 @@ const sections = [
 const strengthIcons = [Brain, Zap, MessagesSquare];
 const hobbyIcons = [Music, Clapperboard];
 
+/**
+ * A page shown inside another page (such as an editor preview) may not be allowed to save
+ * files, and the click then does nothing. There, open the resume in a new tab instead.
+ */
+function openResumeWhenEmbedded(event: MouseEvent<HTMLAnchorElement>) {
+  if (window.self === window.top) return;
+  event.preventDefault();
+  window.open(resume.url, "_blank", "noopener");
+}
+
 function Index() {
   return (
     <main>
@@ -85,6 +96,9 @@ function Index() {
             <a
               href={resume.url}
               download="Sri-Harshitha-Vadapalli-Resume.pdf"
+              target="_blank"
+              rel="noopener"
+              onClick={openResumeWhenEmbedded}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Download aria-hidden="true" className="size-4" /> Download resume
