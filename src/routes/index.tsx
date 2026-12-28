@@ -85,7 +85,7 @@ function Index() {
             <a
               href={resume.url}
               download="Sri-Harshitha-Vadapalli-Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/30 px-6 py-3.5 font-medium transition-colors hover:border-primary"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Download aria-hidden="true" className="size-4" /> Download resume
             </a>
