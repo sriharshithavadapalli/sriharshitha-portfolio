@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { MouseEvent } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { ArrowUpRight, Brain, Clapperboard, Download, Mail, MessagesSquare, Music, Zap } from "lucide-react";
 
 import portrait from "@/assets/sri-harshitha-portrait.jpg.asset.json";
 import resume from "@/assets/Sri-Harshitha-Vadapalli-Resume.pdf.asset.json";
 import { Tag } from "@/components/tag";
+import { downloadFile, prepareFile } from "@/lib/download-file";
 import {
   certifications,
   education,
@@ -63,17 +64,18 @@ const sections = [
 const strengthIcons = [Brain, Zap, MessagesSquare];
 const hobbyIcons = [Music, Clapperboard];
 
-/**
- * A page shown inside another page (such as an editor preview) may not be allowed to save
- * files, and the click then does nothing. There, open the resume in a new tab instead.
- */
-function openResumeWhenEmbedded(event: MouseEvent<HTMLAnchorElement>) {
-  if (window.self === window.top) return;
+const resumeFilename = "Sri-Harshitha-Vadapalli-Resume.pdf";
+
+function downloadResume(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
-  window.open(resume.url, "_blank", "noopener");
+  void downloadFile(resume.url, resumeFilename);
 }
 
 function Index() {
+  useEffect(() => {
+    prepareFile(resume.url).catch(() => undefined);
+  }, []);
+
   return (
     <main>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:gap-16 lg:pb-24 lg:pt-20">
@@ -96,10 +98,8 @@ function Index() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={resume.url}
-              download="Sri-Harshitha-Vadapalli-Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              onClick={openResumeWhenEmbedded}
+              download={resumeFilename}
+              onClick={downloadResume}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Download aria-hidden="true" className="size-4" /> Download resume
