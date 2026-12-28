@@ -1,7 +1,7 @@
 export const profile = {
   name: "Sri Harshitha Vadapalli",
   location: "East Godavari, Andhra Pradesh, India",
-  email: "sriharshithavadapalli@gmail.com",
+  email: "sriharshitha.vadapalli@gmail.com",
   phone: "+91 94931 06789",
   phoneHref: "tel:+919493106789",
   linkedin: "https://www.linkedin.com/in/sri-harshitha-vadapalli",
