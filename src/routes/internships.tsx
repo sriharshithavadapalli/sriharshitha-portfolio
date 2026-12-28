@@ -6,7 +6,7 @@ import { internships } from "@/lib/portfolio";
 
 const title = "Internships — Sri Harshitha Vadapalli";
 const description =
-  "Internship experience of Sri Harshitha Vadapalli: AI and Machine Learning at Infosys Springboard, Google Cloud Generative AI at SmartBridge and Full Stack Development using Python at Datavalley.";
+  "Internship experience of Sri Harshitha Vadapalli: Artificial Intelligence at Infosys Springboard, Google Cloud Generative AI at SmartBridge and Full Stack Development using Python at Datavalley.";
 
 export const Route = createFileRoute("/internships")({
   head: () => ({

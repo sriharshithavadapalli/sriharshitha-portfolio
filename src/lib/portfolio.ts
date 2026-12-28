@@ -8,7 +8,7 @@ export const profile = {
   linkedinLabel: "sri-harshitha-vadapalli",
   github: "https://github.com/sriharshithavadapalli",
   githubLabel: "sriharshithavadapalli",
-  quote: "Curious by nature, driven by code — I love turning ideas into things that work.",
+  quote: "I love turning ideas into things that work.",
 };
 
 export type Project = {
@@ -53,14 +53,14 @@ export const projects: Project[] = [
     title: "Python Quiz Website",
     subtitle: "A simple, clean quiz with scoring",
     description:
-      "A simple and clean quiz website built with Python. It walks the user through the questions, keeps score along the way and shows the result in an easy-to-use interface.",
+      "A simple and clean quiz website built with HTML, CSS, JavaScript and Python. It walks the user through the questions, keeps score along the way and shows the result in an easy-to-use interface.",
     status: "Completed",
     highlights: [
       "Scoring that adds up as each answer is given",
       "Clean, distraction-free user interface",
       "Simple flow from the first question to the final score",
     ],
-    tech: ["Python"],
+    tech: ["HTML", "CSS", "JavaScript", "Python", "Flask", "Responsive Design"],
   },
   {
     title: "Smart Unit Converter",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Quick, accurate results with no manual calculation",
       "Simple, interactive interface",
     ],
-    tech: ["HTML", "CSS", "JavaScript"],
+    tech: ["HTML5", "CSS3", "JavaScript", "DOM Manipulation", "Responsive Design"],
   },
 ];
 
@@ -88,7 +88,7 @@ export type Internship = {
 
 export const internships: Internship[] = [
   {
-    title: "Artificial Intelligence and Machine Learning Intern",
+    title: "Artificial Intelligence Intern",
     organisation: "Infosys Springboard",
     period: "Jun 2026 – Aug 2026",
     description:
@@ -104,7 +104,7 @@ export const internships: Internship[] = [
     tags: ["Python", "BERT", "NLP", "Generative AI"],
   },
   {
-    title: "Full Stack Development using Python Intern",
+    title: "Full Stack Development using Python",
     organisation: "Datavalley India Pvt. Ltd.",
     period: "May 2026 – Jun 2026",
     description:

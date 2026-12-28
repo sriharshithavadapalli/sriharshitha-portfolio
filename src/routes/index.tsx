@@ -16,7 +16,7 @@ import {
 
 const title = "Sri Harshitha Vadapalli — Software Engineer & Data Analyst";
 const description =
-  "Portfolio of Sri Harshitha Vadapalli, a Computer Science undergraduate building web applications and AI tools. Projects, internships and certifications.";
+  "Portfolio of Sri Harshitha Vadapalli, a Computer Science undergraduate with hands-on experience in web development, Artificial Intelligence and Generative AI. Projects, internships and certifications.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -66,10 +66,10 @@ function Index() {
     <main>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-24 lg:pt-20">
         <div className="rise-in">
-          <h1 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-primary text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
             Sri Harshitha
             <br />
-            <span className="text-primary">Vadapalli</span>
+            Vadapalli
           </h1>
           <p className="mt-7 flex flex-col gap-x-4 gap-y-1 text-xl font-medium sm:flex-row sm:items-center sm:text-2xl">
             <span>Software Engineer</span>
@@ -77,8 +77,9 @@ function Index() {
             <span>Data Analyst</span>
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Computer Science undergraduate building responsive web applications and practical AI tools — from
-            multilingual communication platforms to systems that make large language models more trustworthy.
+            Results-driven Computer Science undergraduate with knowledge of software development, web
+            technologies, Artificial Intelligence and Generative AI. Hands-on experience building responsive web
+            applications and modern user interfaces, backed by strong problem-solving and collaboration skills.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
