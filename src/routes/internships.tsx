@@ -34,7 +34,7 @@ function InternshipsPage() {
         {internships.map((item) => (
           <li key={item.title} className="grid gap-6 py-12 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
             <div>
-              <p className="font-mono text-sm text-signal">{item.period}</p>
+              <p className="font-mono text-sm font-medium text-primary">{item.period}</p>
               <p className="mt-2 font-medium">{item.organisation}</p>
             </div>
             <div>

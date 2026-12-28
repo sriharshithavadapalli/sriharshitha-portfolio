@@ -60,7 +60,7 @@ export const projects: Project[] = [
       "Clean, distraction-free user interface",
       "Simple flow from the first question to the final score",
     ],
-    tech: ["HTML", "CSS", "JavaScript", "Python", "Flask", "Responsive Design"],
+    tech: ["HTML", "CSS", "JavaScript", "Python", "Responsive Design"],
   },
   {
     title: "Smart Unit Converter",
