@@ -5,6 +5,7 @@ import { ArrowUpRight, Brain, Clapperboard, Download, Mail, MessagesSquare, Musi
 import portrait from "@/assets/sri-harshitha-portrait.jpg.asset.json";
 import resume from "@/assets/Sri-Harshitha-Vadapalli-Resume.pdf.asset.json";
 import { Tag } from "@/components/tag";
+import { withBase } from "@/lib/base-path";
 import { downloadFile, prepareFile } from "@/lib/download-file";
 import {
   certifications,
@@ -15,6 +16,9 @@ import {
   skills,
   strengths,
 } from "@/lib/portfolio";
+
+const portraitUrl = withBase(portrait.url);
+const resumeUrl = withBase(resume.url);
 
 const title = "Sri Harshitha Vadapalli | Computer Science Engineering Portfolio";
 const description =
@@ -30,7 +34,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", href: portrait.url, fetchPriority: "high" }],
+    links: [{ rel: "preload", as: "image", href: portraitUrl, fetchPriority: "high" }],
   }),
   component: Index,
 });
@@ -68,12 +72,12 @@ const resumeFilename = "Sri-Harshitha-Vadapalli-Resume.pdf";
 
 function downloadResume(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
-  void downloadFile(resume.url, resumeFilename);
+  void downloadFile(resumeUrl, resumeFilename);
 }
 
 function Index() {
   useEffect(() => {
-    prepareFile(resume.url).catch(() => undefined);
+    prepareFile(resumeUrl).catch(() => undefined);
   }, []);
 
   return (
@@ -97,7 +101,7 @@ function Index() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href={resume.url}
+              href={resumeUrl}
               download={resumeFilename}
               onClick={downloadResume}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
@@ -112,7 +116,6 @@ function Index() {
             </a>
             <div className="rounded-2xl border border-border bg-card px-5 py-2.5">
               <p className="eyebrow">B.Tech CSE</p>
-              <p className="mt-1 font-display text-lg leading-none">Class of 2027</p>
             </div>
           </div>
         </div>
@@ -122,7 +125,7 @@ function Index() {
             className="absolute -right-3 -top-3 h-full w-full rounded-[2rem] border border-primary/25 sm:-right-5 sm:-top-5"
           />
           <img
-            src={portrait.url}
+            src={portraitUrl}
             alt="Portrait of Sri Harshitha Vadapalli in a navy blazer"
             width={960}
             height={1106}
