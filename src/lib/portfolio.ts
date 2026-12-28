@@ -106,7 +106,7 @@ export const internships: Internship[] = [
   {
     title: "Full Stack Development using Python Intern",
     organisation: "Datavalley India Pvt. Ltd.",
-    period: "Virtual internship",
+    period: "May 2026 – Jun 2026",
     description:
       "A virtual internship in full-stack development using Python. Built a College Management System as the internship project.",
     tags: ["Python", "Full-stack development", "College Management System"],
