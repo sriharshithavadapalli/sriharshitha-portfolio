@@ -1,26 +1,36 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/portfolio";
 
 const mailtoHref = `mailto:${profile.email}`;
-// A mailto link does nothing on a computer without a mail app set up, so the link opens a
-// new message in Gmail in a new tab; phones and tablets use their own mail app instead.
-const composeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
-
-function openMailAppOnTouchDevices(event: MouseEvent<HTMLAnchorElement>) {
-  if (!window.matchMedia("(pointer: coarse)").matches) return;
-  event.preventDefault();
-  window.location.href = mailtoHref;
-}
 
 const contacts = [
-  { label: "Email", value: profile.email, href: composeHref, external: true, onClick: openMailAppOnTouchDevices },
+  { label: "Email", value: profile.email, href: mailtoHref, external: false },
   { label: "Phone", value: profile.phone, href: profile.phoneHref, external: false },
   { label: "LinkedIn", value: profile.linkedinLabel, href: profile.linkedin, external: true },
   { label: "GitHub", value: profile.githubLabel, href: profile.github, external: true },
 ];
 
 export function SiteFooter() {
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  // The link opens the visitor's mail app. A computer with no mail app set up does nothing on
+  // such a link, so the address is also copied and the card says so.
+  function handleEmailClick(event: MouseEvent<HTMLAnchorElement>) {
+    navigator.clipboard?.writeText(profile.email).then(
+      () => {
+        setEmailCopied(true);
+        setTimeout(() => setEmailCopied(false), 2500);
+      },
+      () => undefined,
+    );
+    // Inside another page (such as an editor preview) the mail app can only be reached from a new window.
+    if (window.self !== window.top) {
+      event.preventDefault();
+      window.open(mailtoHref, "_blank", "noopener");
+    }
+  }
+
   return (
     <footer id="contact" className="scroll-mt-16 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
@@ -36,11 +46,13 @@ export function SiteFooter() {
               <a
                 href={c.href}
                 {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                {...("onClick" in c ? { onClick: c.onClick } : {})}
+                {...(c.href === mailtoHref ? { onClick: handleEmailClick } : {})}
                 className="group flex h-full items-start justify-between gap-4 p-4 transition-colors hover:bg-primary-foreground/5 sm:p-5"
               >
                 <span>
-                  <span className="block text-sm text-primary-foreground/60">{c.label}</span>
+                  <span className="block text-sm text-primary-foreground/60" aria-live="polite">
+                    {c.href === mailtoHref && emailCopied ? "Email address copied" : c.label}
+                  </span>
                   <span className="mt-1 block whitespace-nowrap text-sm font-medium sm:text-[15px]">
                     {c.value}
                   </span>
