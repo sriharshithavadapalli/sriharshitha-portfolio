@@ -5,7 +5,7 @@ import { NextPage, PageHeading } from "@/components/page-heading";
 import { Tag } from "@/components/tag";
 import { projects } from "@/lib/portfolio";
 
-const title = "Projects — Sri Harshitha Vadapalli";
+const title = "Projects | Sri Harshitha Vadapalli";
 const description =
   "Software and AI projects by Sri Harshitha Vadapalli, including JanConnect AI, a hallucination detection system, a Python quiz website and a smart unit converter.";
 

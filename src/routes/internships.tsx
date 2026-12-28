@@ -4,7 +4,7 @@ import { NextPage, PageHeading } from "@/components/page-heading";
 import { Tag } from "@/components/tag";
 import { internships } from "@/lib/portfolio";
 
-const title = "Internships — Sri Harshitha Vadapalli";
+const title = "Internships | Sri Harshitha Vadapalli";
 const description =
   "Internship experience of Sri Harshitha Vadapalli: Artificial Intelligence at Infosys Springboard, Google Cloud Generative AI at SmartBridge and Full Stack Development using Python at Datavalley.";
 

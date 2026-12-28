@@ -4,7 +4,7 @@ import { BadgeCheck } from "lucide-react";
 import { NextPage, PageHeading } from "@/components/page-heading";
 import { certifications } from "@/lib/portfolio";
 
-const title = "Certifications — Sri Harshitha Vadapalli";
+const title = "Certifications | Sri Harshitha Vadapalli";
 const description =
   "Professional certifications held by Sri Harshitha Vadapalli from Oracle, ServiceNow, Amazon Web Services, Copado, Infosys Springboard and Cisco Networking Academy.";
 

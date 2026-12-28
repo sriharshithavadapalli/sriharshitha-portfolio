@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
-import { ArrowUpRight, Brain, Clapperboard, Download, MessagesSquare, Music, Zap } from "lucide-react";
+import { ArrowUpRight, Brain, Clapperboard, Download, Mail, MessagesSquare, Music, Zap } from "lucide-react";
 
 import portrait from "@/assets/sri-harshitha-portrait.jpg.asset.json";
 import resume from "@/assets/Sri-Harshitha-Vadapalli-Resume.pdf.asset.json";
@@ -15,9 +15,9 @@ import {
   strengths,
 } from "@/lib/portfolio";
 
-const title = "Sri Harshitha Vadapalli — Software Engineer & Data Analyst";
+const title = "Sri Harshitha Vadapalli | Computer Science Engineering Portfolio";
 const description =
-  "Portfolio of Sri Harshitha Vadapalli, a Computer Science undergraduate with hands-on experience in web development, Artificial Intelligence and Generative AI. Projects, internships and certifications.";
+  "Explore the professional portfolio of Sri Harshitha Vadapalli, a Computer Science Engineering graduate showcasing technical skills, software development projects, internships, certifications, achievements, key strengths and Hobbies.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "preload", as: "image", href: portrait.url, fetchPriority: "high" }],
   }),
   component: Index,
 });
@@ -75,16 +76,16 @@ function openResumeWhenEmbedded(event: MouseEvent<HTMLAnchorElement>) {
 function Index() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-24 lg:pt-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:gap-16 lg:pb-24 lg:pt-20">
         <div className="rise-in">
-          <h1 className="font-display text-primary text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-primary text-5xl leading-[1.02] sm:text-6xl md:text-5xl lg:text-7xl">
             Sri Harshitha
             <br />
             Vadapalli
           </h1>
-          <p className="mt-7 flex flex-col gap-x-4 gap-y-1 text-xl font-medium sm:flex-row sm:items-center sm:text-2xl">
+          <p className="mt-7 flex flex-col gap-x-4 gap-y-1 text-xl font-medium sm:flex-row sm:items-center sm:text-2xl md:flex-col md:items-start lg:flex-row lg:items-center">
             <span>Software Engineer</span>
-            <span aria-hidden="true" className="hidden h-px w-8 bg-signal sm:block" />
+            <span aria-hidden="true" className="hidden h-px w-8 bg-signal sm:block md:hidden lg:block" />
             <span>Data Analyst</span>
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -103,13 +104,19 @@ function Index() {
             >
               <Download aria-hidden="true" className="size-4" /> Download resume
             </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:hidden"
+            >
+              <Mail aria-hidden="true" className="size-4" /> Contact
+            </a>
             <div className="rounded-2xl border border-border bg-card px-5 py-2.5">
               <p className="eyebrow">B.Tech CSE</p>
               <p className="mt-1 font-display text-lg leading-none">Class of 2027</p>
             </div>
           </div>
         </div>
-        <div className="rise-in relative mx-auto w-full max-w-sm lg:max-w-none" style={{ animationDelay: "120ms" }}>
+        <div className="rise-in relative mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none" style={{ animationDelay: "120ms" }}>
           <div
             aria-hidden="true"
             className="absolute -right-3 -top-3 h-full w-full rounded-[2rem] border border-primary/25 sm:-right-5 sm:-top-5"
@@ -131,7 +138,7 @@ function Index() {
             <Link
               key={s.to}
               to={s.to}
-              className="group flex flex-col justify-between gap-10 py-8 transition-colors hover:bg-accent/60 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0"
+              className="group flex flex-col justify-between gap-10 py-8 transition-colors hover:bg-accent/60 md:px-6 md:py-10 md:first:pl-0 md:last:pr-0 lg:px-8"
             >
               <div className="flex items-start justify-between">
                 <span className="eyebrow">
@@ -143,7 +150,7 @@ function Index() {
                 />
               </div>
               <div>
-                <h2 className="font-display text-3xl sm:text-4xl">{s.label}</h2>
+                <h2 className="font-display text-3xl sm:text-4xl md:text-2xl lg:text-4xl">{s.label}</h2>
                 <p className="mt-3 text-sm text-muted-foreground">{s.summary}</p>
               </div>
             </Link>
