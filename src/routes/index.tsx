@@ -3,7 +3,7 @@ import { useEffect, type MouseEvent } from "react";
 import { ArrowUpRight, Brain, Clapperboard, Download, Mail, MessagesSquare, Music, Zap } from "lucide-react";
 
 import portrait from "@/assets/sri-harshitha-portrait.jpg.asset.json";
-import resume from "@/assets/Sri-Harshitha-Vadapalli-Resume.pdf.asset.json";
+import resume from "@/assets/SriHarshitha_Resume.pdf.asset.json";
 import { Tag } from "@/components/tag";
 import { withBase } from "@/lib/base-path";
 import { downloadFile, prepareFile } from "@/lib/download-file";
@@ -68,7 +68,7 @@ const sections = [
 const strengthIcons = [Brain, Zap, MessagesSquare];
 const hobbyIcons = [Music, Clapperboard];
 
-const resumeFilename = "Sri-Harshitha-Vadapalli-Resume.pdf";
+const resumeFilename = "SriHarshitha_Resume.pdf";
 
 function downloadResume(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
